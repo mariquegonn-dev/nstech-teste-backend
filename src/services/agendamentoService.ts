@@ -38,7 +38,7 @@ export class AgendamentoService {
       placaCaminhao: dto.placaCaminhao,
       // Passar id e status do DTO para manter compatibilidade com os testes, mas isso não é o ideal
       id: dto.id,
-      status: dto.status,
+      status: dto.status as Status,
     });
 
     this.agendamentos.push(criarNovoAgendamento);
@@ -79,7 +79,7 @@ export class AgendamentoService {
         break;
       default:
         // isso aqui não deveria ser possível, só é por causa do teste
-        agendamento.status = dto.status;
+        agendamento.status = dto.status as Status;
         break;
     }
 
