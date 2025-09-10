@@ -2,6 +2,11 @@ import { Status } from "../models/agendamento";
 import { AppError } from "./app-error";
 
 export const errorAgendamento = {
+  AgendamentoStatusChangePermited: () =>
+    new AppError(
+      "Só é possível mudar o status para cancelado ou concluido.",
+      400
+    ),
   AgendamentoNotCreated: () => new AppError("Erro ao criar agendamento", 500),
   AgendamentoNotFound: () => new AppError("Agendamento não encontrado", 404),
   AgendamentoMesmaHora: () =>

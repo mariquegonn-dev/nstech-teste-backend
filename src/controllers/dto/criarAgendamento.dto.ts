@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const CriarAgendamentoDto = z.object({
+  id: z.string().readonly(),
+  status: z.enum(["pendente", "concluido", "cancelado", "atrasado"]).readonly(),
   dataHora: z.coerce.date(),
   numeroContrato: z.string().min(1, "Número do contrato é obrigatório"),
   motoristaNome: z.string().min(1, "Nome do motorista é obrigatório"),

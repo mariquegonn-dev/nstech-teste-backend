@@ -1,27 +1,49 @@
-import { Request, Response } from 'express';
-import {
-	listarAgendamentos,
-	removerAgendamentosAntigos,
-} from "../services/agendamentoService";
-import { parseISO } from "date-fns";
+import { Request, Response } from "express";
+import { AgendamentoService } from "../services/agendamentoService";
 
-export const criarNovoAgendamento = (req: Request, res: Response) => {};
+import { CriarAgendamentoDto, FiltrosQuery } from "./dto";
 
-export const atualizarStatusAgendamento = (req: Request, res: Response) => {};
+const service = new AgendamentoService();
 
-export const listarTodosAgendamentos = (req, res) => {
-	var d = req.query.data;
-	var s = req.query.status;
-	var m = req.query.motoristaCpf;
+export class AgendamentoController {
+  criar(req: Request, res: Response) {
+    try {
+      const dto: CriarAgendamentoDto = req.body;
+      const agendamento = service.criarAgendamento(dto);
+      return res.status(201).json(agendamento);
+    } catch (err: any) {
+      return res.status(400).json({ error: err.message });
+    }
+  }
 
-	let df: Date | undefined = undefined;
-	if (d) df = parseISO(d as string);
+  alterarStatus(req: Request, res: Response) {
+    try {
+      const agendamento = service.alterarStatus(req.body);
+      return res.json(agendamento);
+    } catch (err: any) {
+      return res.status(400).json({ error: err.message });
+    }
+  }
 
-	const a = listarAgendamentos(df, s, m);
-	res.status(200).json(a);
-};
+  listar(req: Request, res: Response) {
+    try {
+      const filtros: FiltrosQuery = req.query;
+      const agendamentos = service.listarAgendamentos(filtros);
+      return res.json(agendamentos);
+    } catch (err: any) {
+      return res.status(400).json({ error: err.message });
+    }
+  }
 
-export const deletarAgendamentosAntigos = (req: Request, res: Response) => {
-	removerAgendamentosAntigos();
-	res.status(204).send("Agendamentos com mais de 3 dias foram removidos");
-};
+  excluirAntigos(_: Request, res: Response) {
+    try {
+      const agendamentos = service.removerAgendamentosAntigos();
+      return res.json({
+        message: "Agendamentos com mais de 3 dias foram removidos",
+        agendamentos,
+      });
+    } catch (err: any) {
+      return res.status(400).json({ error: err.message });
+    }
+  }
+}
