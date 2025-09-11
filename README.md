@@ -36,7 +36,7 @@ Essa API foi criada utilizando typescript, node.js e express. O banco da dados u
   docker-compose up -d
 ```
 
-#### [como instalar o docker](https://youtu.be/NKpmxGM6Pcw) || #### [link para baixar](https://docs.docker.com/desktop/setup/install/windows-install/)
+#### [como instalar o docker](https://youtu.be/NKpmxGM6Pcw) || [link para baixar](https://docs.docker.com/desktop/setup/install/windows-install/)
 
 Para iniciar o projeto:
 

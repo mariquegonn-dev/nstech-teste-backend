@@ -8,6 +8,7 @@ import {
 import { prisma } from "../lib/prisma";
 import { Status } from "../models/agendamento";
 import { DateUtils } from "../utils";
+import { errorAgendamento } from "../errors";
 
 export class AgendamentoService {
   private dateUtils = new DateUtils();
@@ -27,7 +28,7 @@ export class AgendamentoService {
     });
 
     if (atrasadoOuPendente) {
-      throw new Error("Conflito de agendamento");
+      throw errorAgendamento.AgendamentoJaExistenteParaMotorista();
     }
 
     const agendamentos = await prisma.agendamento.findMany();
@@ -37,7 +38,7 @@ export class AgendamentoService {
     );
 
     if (mesmaHora) {
-      throw new Error("Conflito de agendamento");
+      throw errorAgendamento.AgendamentoMesmaHora();
     }
 
     const criarNovoAgendamento = await prisma.agendamento.create({
@@ -71,14 +72,14 @@ export class AgendamentoService {
       },
     });
 
-    if (!agendamento) throw new Error("Agendamento não encontrado");
+    if (!agendamento) throw errorAgendamento.AgendamentoNotFound();
 
     if (agendamento.status === "concluido" && dto.status === "cancelado") {
-      throw new Error("Não é possível cancelar um agendamento já concluído");
+      throw errorAgendamento.AgendamentoMutacaoNaoPermitida(dto.status);
     }
 
     if (agendamento.status === "cancelado") {
-      throw new Error("Não é possível alterar um agendamento cancelado");
+      throw errorAgendamento.AgendamentoMutacaoNaoPermitida(agendamento.status);
     }
 
     const updatedAgendamento = await prisma.agendamento.update({
