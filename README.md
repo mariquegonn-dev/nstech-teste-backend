@@ -1,5 +1,7 @@
 # Teste NSTECH Backend
 
+VEJAM O VÍDEO DE INSTALAÇÃO E COMENTÁRIOS: [link aqui](https://youtu.be/ehIBeOFd2Yk)
+
 Esse projeto foi criado para ser consumido junto ao [frontend](https://github.com/mariquegonn-dev/nstech-teste-frontend), por favor, utilize as duas aplicações para melhor experiência.
 
 Nessa aplicação será possível criar agendamentos, listá-los, alterar seu status e apagar agendamentos antigos.
