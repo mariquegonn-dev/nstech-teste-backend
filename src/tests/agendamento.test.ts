@@ -1,14 +1,14 @@
 import { Agendamento } from "../models/agendamento";
 import { addDays } from "date-fns";
-import { AgendamentoService } from "../services/agendamentoService";
-import { CriarAgendamentoDto } from "../controllers/dto";
+import { AgendamentoServiceForTests } from "../services/agendamentoServiceForTests";
+import { CriarAgendamentoForTestDto } from "../controllers/dto";
 
 describe("Agendamento Service", () => {
-  let service: AgendamentoService;
-  let agendamento: CriarAgendamentoDto;
+  let service: AgendamentoServiceForTests;
+  let agendamento: CriarAgendamentoForTestDto;
 
   beforeEach(() => {
-    service = new AgendamentoService();
+    service = new AgendamentoServiceForTests();
     agendamento = {
       id: "1",
       status: "pendente",
@@ -72,14 +72,14 @@ describe("Agendamento Service", () => {
 });
 
 describe("Agendamento Service - Filtros", () => {
-  let service: AgendamentoService;
+  let service: AgendamentoServiceForTests;
 
-  let agendamento1: CriarAgendamentoDto;
-  let agendamento2: CriarAgendamentoDto;
-  let agendamento3: CriarAgendamentoDto;
+  let agendamento1: CriarAgendamentoForTestDto;
+  let agendamento2: CriarAgendamentoForTestDto;
+  let agendamento3: CriarAgendamentoForTestDto;
 
   beforeEach(() => {
-    service = new AgendamentoService();
+    service = new AgendamentoServiceForTests();
     Agendamento.resetSequence();
 
     agendamento1 = {
@@ -167,14 +167,14 @@ describe("Agendamento Service - Filtros", () => {
 });
 
 describe("Agendamento Service - Remover Agendamentos Antigos", () => {
-  let service: AgendamentoService;
+  let service: AgendamentoServiceForTests;
 
-  let agendamento1: CriarAgendamentoDto;
-  let agendamento2: CriarAgendamentoDto;
-  let agendamento3: CriarAgendamentoDto;
+  let agendamento1: CriarAgendamentoForTestDto;
+  let agendamento2: CriarAgendamentoForTestDto;
+  let agendamento3: CriarAgendamentoForTestDto;
 
   beforeEach(() => {
-    service = new AgendamentoService();
+    service = new AgendamentoServiceForTests();
     Agendamento.resetSequence();
 
     agendamento1 = {

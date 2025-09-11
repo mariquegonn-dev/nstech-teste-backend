@@ -1,46 +1,45 @@
 import { Request, Response } from "express";
-import { AgendamentoService } from "../services/agendamentoService";
 
-import { CriarAgendamentoDto, FiltrosQuery } from "./dto";
+import { CriarAgendamentoForPersistenceDto } from "./dto";
+import { AgendamentoService } from "../services/agendamentosServicePersistence";
 
 const service = new AgendamentoService();
 
 export class AgendamentoController {
-  criar(req: Request, res: Response) {
+  async criar(req: Request, res: Response) {
     try {
-      const dto: CriarAgendamentoDto = req.body;
-      const agendamento = service.criarAgendamento(dto);
+      const dto: CriarAgendamentoForPersistenceDto = req.body;
+      const agendamento = await service.criarAgendamento(dto);
       return res.status(201).json(agendamento);
     } catch (err: any) {
       return res.status(400).json({ error: err.message });
     }
   }
 
-  alterarStatus(req: Request, res: Response) {
+  async alterarStatus(req: Request, res: Response) {
     try {
-      const agendamento = service.alterarStatus(req.body);
+      const agendamento = await service.alterarStatus(req.body);
       return res.json(agendamento);
     } catch (err: any) {
       return res.status(400).json({ error: err.message });
     }
   }
 
-  listar(req: Request, res: Response) {
+  async listar(req: Request, res: Response) {
     try {
-      const filtros: FiltrosQuery = req.query;
-      const agendamentos = service.listarAgendamentos(filtros);
+      const filtros = req.query;
+      const agendamentos = await service.listarAgendamentos(filtros);
       return res.json(agendamentos);
     } catch (err: any) {
       return res.status(400).json({ error: err.message });
     }
   }
 
-  excluirAntigos(_: Request, res: Response) {
+  async excluirAntigos(_: Request, res: Response) {
     try {
-      const agendamentos = service.removerAgendamentosAntigos();
+      const agendamentos = await service.removerAgendamentosAntigos();
       return res.json({
-        message: "Agendamentos com mais de 3 dias foram removidos",
-        agendamentos,
+        message: agendamentos.message,
       });
     } catch (err: any) {
       return res.status(400).json({ error: err.message });

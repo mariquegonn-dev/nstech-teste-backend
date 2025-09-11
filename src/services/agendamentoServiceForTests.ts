@@ -1,16 +1,18 @@
 import {
   AlterarStatusDto,
-  CriarAgendamentoDto,
+  CriarAgendamentoForTestDto,
   FiltrosQuery,
 } from "../controllers/dto";
 import { Agendamento, Status } from "../models/agendamento";
 import { DateUtils } from "../utils";
 
-export class AgendamentoService {
+export class AgendamentoServiceForTests {
   private agendamentos: Agendamento[] = [];
   private dateUtils = new DateUtils();
 
-  criarAgendamento(dto: CriarAgendamentoDto): CriarAgendamentoDto {
+  criarAgendamento(
+    dto: CriarAgendamentoForTestDto
+  ): CriarAgendamentoForTestDto {
     const atrasadoOuPendente = this.agendamentos.find(
       (agendamento) =>
         agendamento.motoristaCpf === dto.motoristaCpf &&

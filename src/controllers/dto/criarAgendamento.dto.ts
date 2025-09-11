@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const CriarAgendamentoDto = z.object({
+export const CriarAgendamentoForTestDto = z.object({
   id: z.string(),
   status: z
     .string()
@@ -23,4 +23,6 @@ export const CriarAgendamentoDto = z.object({
     .max(8, "Placa do caminhão deve possuir 8 caracteres"),
 });
 
-export type CriarAgendamentoDto = z.infer<typeof CriarAgendamentoDto>;
+export type CriarAgendamentoForTestDto = z.infer<
+  typeof CriarAgendamentoForTestDto
+>;

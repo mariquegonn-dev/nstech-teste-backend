@@ -3,7 +3,7 @@ import { AgendamentoController } from "../controllers/agendamentoController";
 import { validateSchema } from "../middleware";
 import {
   AlterarStatusDto,
-  CriarAgendamentoDto,
+  CriarAgendamentoForPersistenceDto,
   FiltrosQueryString,
 } from "../controllers/dto";
 
@@ -12,7 +12,7 @@ const controller = new AgendamentoController();
 
 router.post(
   "/agendamentos",
-  validateSchema({ body: CriarAgendamentoDto }),
+  validateSchema({ body: CriarAgendamentoForPersistenceDto }),
   (req, res) => controller.criar(req, res)
 );
 
