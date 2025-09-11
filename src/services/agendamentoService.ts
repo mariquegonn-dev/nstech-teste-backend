@@ -3,7 +3,6 @@ import {
   CriarAgendamentoDto,
   FiltrosQuery,
 } from "../controllers/dto";
-import { errorAgendamento } from "../errors";
 import { Agendamento, Status } from "../models/agendamento";
 import { DateUtils } from "../utils";
 
@@ -36,14 +35,12 @@ export class AgendamentoService {
       motoristaNome: dto.motoristaNome,
       motoristaCpf: dto.motoristaCpf,
       placaCaminhao: dto.placaCaminhao,
-      // Passar id e status do DTO para manter compatibilidade com os testes, mas isso não é o ideal
       id: dto.id,
       status: dto.status as Status,
     });
 
     this.agendamentos.push(criarNovoAgendamento);
 
-    // Retornar o DTO conforme esperado pelos testes
     return {
       id: criarNovoAgendamento.id,
       status: criarNovoAgendamento.status,
@@ -76,10 +73,6 @@ export class AgendamentoService {
         break;
       case "cancelado":
         agendamento.cancelar();
-        break;
-      default:
-        // isso aqui não deveria ser possível, só é por causa do teste
-        agendamento.status = dto.status as Status;
         break;
     }
 

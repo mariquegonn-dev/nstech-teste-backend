@@ -23,10 +23,7 @@ export class Agendamento {
   public readonly placaCaminhao: string;
 
   constructor(props: AgendamentoProps) {
-    // o ideal é o Id ser criado pelo banco, nesse caso, seria criado aqui no models, porém
-    // para manter contabilidade com os testes, estou passando via props aqui
     this.id = props.id || `${Agendamento.sequence++}`;
-    // Se status for fornecido (para compatibilidade com testes), usar ele, mas uma das regras de negócio é que o status inicial sempre deve ser pendente, então o ideal é não permitir setar via props
     this.status = props.status || "pendente";
 
     this.dataHora = props.dataHora;
