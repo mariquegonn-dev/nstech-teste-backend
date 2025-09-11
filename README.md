@@ -71,7 +71,7 @@ Para iniciar os testes
 #### 2. Cria um novo agendamento
 
 ```http
-  POST /agendamento
+  POST /agendamentos
 ```
 
 | Parâmetro        | Tipo     | Descrição        |
@@ -85,7 +85,7 @@ Para iniciar os testes
 #### 3. Deleta todos agendamentos >= 3 dias
 
 ```http
-  DELETE /agendamento/antigos
+  DELETE /agendamentos/antigos
 ```
 
 #### 4. Muda o status de um agendamento
