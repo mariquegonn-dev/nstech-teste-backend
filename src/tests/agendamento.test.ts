@@ -10,7 +10,6 @@ describe("Agendamento Service", () => {
   beforeEach(() => {
     service = new AgendamentoService();
     agendamento = {
-      // ao criar o agendamento, quem gerencia o ID e o status é a entidade
       id: "1",
       status: "pendente",
       motoristaNome: "João",
@@ -90,7 +89,7 @@ describe("Agendamento Service - Filtros", () => {
       placaCaminhao: "ABC-1234",
       numeroContrato: "CT123",
       dataHora: new Date("2024-09-15T10:00:00Z"),
-      status: "pendente",
+      status: "concluido",
     };
 
     agendamento2 = {
@@ -100,7 +99,7 @@ describe("Agendamento Service - Filtros", () => {
       placaCaminhao: "XYZ-5678",
       numeroContrato: "CT456",
       dataHora: new Date("2024-09-16T11:00:00Z"),
-      status: "concluido",
+      status: "atrasado",
     };
 
     agendamento3 = {
@@ -110,13 +109,11 @@ describe("Agendamento Service - Filtros", () => {
       placaCaminhao: "ABC-1234",
       numeroContrato: "CT789",
       dataHora: new Date("2024-09-17T12:00:00Z"),
-      status: "atrasado",
+      status: "pendente",
     };
 
-    // logica adicional para fazer funcionar a regra de negocio, se o primeiro status de joao é pendente, ele nao pode criar outro agendamento, entao vamos modificar aqui para poder ser possivel.
     service.criarAgendamento(agendamento1);
     service.criarAgendamento(agendamento2);
-    service.alterarStatus({ id: agendamento1.id, status: "concluido" });
     service.criarAgendamento(agendamento3);
   });
 
@@ -128,7 +125,6 @@ describe("Agendamento Service - Filtros", () => {
 
   it("Deve filtrar agendamentos por dia específico", () => {
     const agendamentos = service.listarAgendamentos({
-      //definindo as horas aqui tambem porque se nao ele nao acha o dia exato, porque vai dar problema de timezone.
       data: new Date("2024-09-15T10:00:00Z").toISOString(),
     });
     expect(agendamentos.length).toBe(1);
@@ -136,9 +132,6 @@ describe("Agendamento Service - Filtros", () => {
   });
 
   it("Deve filtrar agendamentos por status", () => {
-    // como modificamos o primeiro status para concluido, agora precisamos reverter isso, mas claro, isso so em testes, ja que nao podemos modificar um status concluido ou cancelado.
-    service.alterarStatus({ id: agendamento1.id, status: "pendente" });
-
     const agendamentosPendente = service.listarAgendamentos({
       status: "pendente",
     });
@@ -164,9 +157,8 @@ describe("Agendamento Service - Filtros", () => {
 
   it("Deve filtrar agendamentos por dia, status e motorista ao mesmo tempo", () => {
     const agendamentos = service.listarAgendamentos({
-      //definindo as horas aqui tambem porque se nao ele nao acha o dia exato, porque vai dar problema de timezone.
       data: new Date("2024-09-17T12:00:00Z").toISOString(),
-      status: "atrasado",
+      status: "pendente",
       motoristaCpf: "12345678900",
     });
     expect(agendamentos.length).toBe(1);
@@ -183,7 +175,7 @@ describe("Agendamento Service - Remover Agendamentos Antigos", () => {
 
   beforeEach(() => {
     service = new AgendamentoService();
-    Agendamento.resetSequence(); // Reset da sequência estática
+    Agendamento.resetSequence();
 
     agendamento1 = {
       id: "1",
@@ -191,7 +183,7 @@ describe("Agendamento Service - Remover Agendamentos Antigos", () => {
       motoristaCpf: "12345678900",
       placaCaminhao: "ABC-1234",
       numeroContrato: "CT123",
-      dataHora: addDays(new Date(), -4), // Agendamento com 4 dias atrás
+      dataHora: addDays(new Date(), -4),
       status: "pendente",
     };
 
@@ -201,7 +193,7 @@ describe("Agendamento Service - Remover Agendamentos Antigos", () => {
       motoristaCpf: "98765432100",
       placaCaminhao: "XYZ-5678",
       numeroContrato: "CT456",
-      dataHora: addDays(new Date(), -2), // Agendamento com 2 dias atrás
+      dataHora: addDays(new Date(), -2),
       status: "concluido",
     };
 
@@ -211,7 +203,7 @@ describe("Agendamento Service - Remover Agendamentos Antigos", () => {
       motoristaCpf: "11122233344",
       placaCaminhao: "JKL-9101",
       numeroContrato: "CT789",
-      dataHora: new Date(), // Agendamento de hoje
+      dataHora: new Date(),
       status: "atrasado",
     };
 
@@ -224,9 +216,9 @@ describe("Agendamento Service - Remover Agendamentos Antigos", () => {
     service.removerAgendamentosAntigos();
     const agendamentos = service.listarAgendamentos({});
 
-    expect(agendamentos.length).toBe(2); // Apenas dois agendamentos devem restar
-    expect(agendamentos.find((a) => a.id === "1")).toBeUndefined(); // Agendamento com 4 dias foi removido
-    expect(agendamentos.find((a) => a.id === "2")).toBeDefined(); // Agendamento com 2 dias continua
-    expect(agendamentos.find((a) => a.id === "3")).toBeDefined(); // Agendamento de hoje continua
+    expect(agendamentos.length).toBe(2);
+    expect(agendamentos.find((a) => a.id === "1")).toBeUndefined();
+    expect(agendamentos.find((a) => a.id === "2")).toBeDefined();
+    expect(agendamentos.find((a) => a.id === "3")).toBeDefined();
   });
 });
