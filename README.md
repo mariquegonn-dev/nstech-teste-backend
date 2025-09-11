@@ -38,7 +38,13 @@ Essa API foi criada utilizando typescript, node.js e express. O banco da dados u
 
 #### [como instalar o docker](https://youtu.be/NKpmxGM6Pcw) || [link para baixar](https://docs.docker.com/desktop/setup/install/windows-install/)
 
-Para iniciar o projeto:
+Antes de iniciar o projeto, execute este comando e aperte Y para confirmar
+
+```bash
+  npx prisma migrate reset
+```
+
+Execute o projeto:
 
 ```bash
   npm start
@@ -107,4 +113,4 @@ Para iniciar os testes
 
 Obrigado por ter chegado até aqui!
 
-Esse projeto foi feito com carinho e atenção, mas acima disso, com valor. Espero que tenha gostado, e caso tenha interesse, olhe meus outros projetos, ou me mande uma mensagem no [linkedin](https://www.linkedin.com/in/mariquegonn-dev) ou [whatsapp](https://wa.me/5571987510739?text=Ol%C3%A1+Henrique%21v).
+Esse projeto foi feito com carinho e atenção, mas acima disso, com valor. Espero que tenha gostado, e caso tenha interesse, olhe meus outros projetos, ou me mande uma mensagem no [linkedin](https://www.linkedin.com/in/mariquegonn-dev) ou [whatsapp](https://wa.me/7999199036?text=Ol%C3%A1+Henrique%21v).
